@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project2 Premium Landing</title>
+<style>
+
+  /* VARIABLES */
+:root {
+  --bg: #ffffff;
+  --text: #111;
+  --primary: #6c63ff;
+  --gradient: linear-gradient(135deg, #6c63ff, #8f7cff);
+  --glass: rgba(255,255,255,0.2);
+  --hero-bg: radial-gradient(circle at top left, #e0dfff, transparent);
+}
+
+#theme-toggle:checked ~ .page {
+  --bg: #0f0f0f;
+  --text: #f1f1f1;
+  --glass: rgba(255,255,255,0.05);
+  --hero-bg: radial-gradient(circle at top left, #1a1930, transparent);
+}
+
+/* GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+}
+
+.page {
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.4s;
+}
+
+/* CONTAINER */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* HEADER */
+.header {
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  background: var(--glass);
+}
+
+.header__wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.nav {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.toggle {
+  cursor: pointer;
+  padding: 6px 10px;
+  background: var(--primary);
+  color: white;
+  border-radius: 6px;
+  user-select: none;
+}
+
+#theme-toggle:checked ~ .page .toggle::after {
+  content: '☀️';
+}
+#theme-toggle:not(:checked) ~ .page .toggle::after {
+  content: '🌙';
+}
+
+/* HERO */
+.hero {
+  padding: 80px 0;
+  background: var(--hero-bg);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.hero__title {
+  font-size: 3rem;
+  line-height: 1.2;
+}
+
+.hero__title span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  
+  
+  color: transparent;
+}
+
+.hero__text {
+  margin: 20px 0;
+  opacity: 0.8;
+}
+
+.hero__buttons {
+  display: flex;
+  gap: 15px;
+}
+
+/* BUTTONS */
+.btn {
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn--primary {
+  background: var(--gradient);
+  color: white;
+}
+
+.nav a.active, .nav a:hover {
+  color: var(--primary);
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1px solid var(--text);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* GLASS CARD */
+.glass-card {
+  padding: 30px;
+  border-radius: 15px;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* FEATURES */
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2rem;
+}
+
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 25px;
+}
+
+.feature-card {
+  padding: 25px;
+  border-radius: 12px;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+}
+
+/* CTA */
+.cta {
+  text-align: center;
+  padding: 80px 20px;
+  background: var(--bg);
+  color: var(--text);
+  border-top: 1px solid var(--glass);
+  
+}
+
+.cta__content {
+  max-width: 800px;
+  margin: 0 auto 30px;
+  text-align: left;
+}
+
+.cta h2 {
+  margin-bottom: 40px;
+}
+
+.cta p, .cta h4 {
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.cta h4 {
+  color: var(--primary);
+}
+
+.cta a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid var(--glass);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .header__wrapper {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  .nav {
+    gap: 15px;
+    font-size: 0.9rem;
+  }
+  .hero__grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero__buttons {
+    justify-content: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="theme-toggle" hidden>
+
+<div class="page">
+
+<header class="header">
+   
+  <div class="container header__wrapper">
+    <a class="navbar-brand" href="#">
+      <img src="https://upload.wikimedia.org/wikipedia/en/1/1a/Ayushman_Bharat_logo.png" alt="Logo" height="80" width="100">
+    </a>
+    <h1 class="logo">Ayushman Bharat</h1>
+    
+    <nav class="nav">
+      <a href="#home" class="active">Home</a>
+      <a href="#features">Features</a>
+      <a href="#eligibility">Eligibility</a>
+      <a href="#registration">Registration</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <label for="theme-toggle" class="toggle"></label>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero__grid">
+
+    <div class="hero__content">
+      <h2 class="hero__title">
+        Access Quality Healthcare <span>Ayushman Bharat PM-JAY</span>
+      </h2>
+      <p class="hero__text">
+       Ayushman Bharat Yojana (PM-JAY) is India’s largest government health insurance scheme, offering free cashless treatment up to ₹5 lakh per family per year at empanelled hospitals. As of 2024, it has expanded to cover all senior citizens aged 70 and above, regardless of income.
+      </p>
+      <div class="hero__buttons">
+        <button class="btn btn--primary">Start </button>
+        <button class="btn btn--ghost">Learn More</button>
+      </div>
+    </div>
+
+    <div class="hero__card">
+      <div class="glass-card">
+        <img src="https://static2.india.gov.in/npiprod/uploads/ayushmaan_bharat_b468c6e268.jpg" width="600">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features container" id="features">
+  <br>
+  <h2 class="section-title"> Features</h2>
+
+  <div class="features__grid">
+
+    <div class="feature-card">
+      <h3>⚡Coverage and Beneficiaries </h3>
+      <br>
+      <p>Coverage Amount: Up to ₹5 lakh per family per year for secondary and tertiary care.</p>
+      <br>
+
+      <p>Beneficiaries: Over 10 crore poor and vulnerable families (approx. 50 crore individuals).</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>🎨Cashless and Paperless </h3>
+      <br>
+      <p>Cashless & Paperless: Treatment available at empanelled public and private hospitals across India.</p>
+      <br>
+
+      <p> Diseases Covered: Includes pre-existing conditions from day one.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>📱Procedures and Benefits</h3>
+      <br>
+      <p>Procedures: Covers 1,900+ medical procedures, including surgeries, diagnostics, and medicines.</p>
+      <br>
+
+      <p >Beneficiaries
+
+Additional Top-Up: Since Sept 2024, senior citizens aged 70+ get an extra ₹5 lakh cover exclusively for themselves.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+
+
+<section class="cta" id="eligibility">
+  <h2>Eligibility Criteria</h2>
+  
+  <div class="cta__content">
+    <p><strong>👥 Rural Households:</strong> Families living in kucha houses with one room, SC/ST households, and landless families dependent on manual labor.</p>
+    
+    <p><strong>🏙️ Urban Households:</strong> Ragpickers, beggars, domestic workers, street vendors, construction workers, and sanitation workers.</p>
+    
+    <p><strong>👴 Senior Citizens (70+):</strong> Now covered universally, regardless of income or socio-economic status.</p>
+  </div>
+
+  <button class="btn btn--primary">Make Aayushman Card</button>
+</section>
+
+<section class="cta" id="registration">
+  <h2>Registration Process</h2>
+  
+  <div class="cta__content">
+    <h4>💻 Online Registration</h4>
+    <p>Visit the official portal at <a href="https://pmjay.gov.in/" target="_blank">pmjay.gov.in</a> to check your name in the beneficiary list.</p>
+
+    <h4>🏥 Offline Registration</h4>
+    <p>Visit your nearest Common Service Centre (CSC) or any empanelled public/private hospital.</p>
+
+    <h4>📄 Documents Required</h4>
+    <p>Keep your Aadhaar card, Ration card, and active mobile number ready for verification.</p>
+
+    <h4>💳 Ayushman Card</h4>
+    <p>The card is issued instantly after e-KYC verification and linked to your ABHA account.</p>
+  </div>
+  
+  <button class="btn btn--primary">Register Now</button>
+</section>
+
+<section class="cta" id="contact">
+  <h2>Contact Us</h2>
+
+  <div class="cta__content">
+    <h4>📞 Helpline & Support</h4>
+    <p><strong>National Helpline Numbers:</strong> 14555 or 1800-110-770.</p>
+
+    <h4>🏢 Common Service Centres (CSCs)</h4>
+    <p>CSCs provide on-ground assistance with registration, document verification, and Ayushman card printing.</p>
+  </div>
+
+  <button class="btn btn--primary">Contact Us</button>
+</section>
+
+<footer class="footer">
+  <p>© 2024 Ayushman Bharat Yojana. All rights reserved.</p>
+</footer>
+
+</div>
+</body>
+</html>
